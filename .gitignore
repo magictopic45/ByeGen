@@ -1,0 +1,12 @@
+# Build output
+/target/
+
+# Heavy or personal files: model weights (26 GB), generated videos, test photos and voices
+/archives/
+
+# Generated media, wherever they end up
+*.mov
+*.mp4
+
+# macOS
+.DS_Store
