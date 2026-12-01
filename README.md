@@ -20,6 +20,22 @@
   <img src="images/screenshot.png" alt="ByeGen interface: photo and voice import, live preview, CPU and GPU load, weight streaming" width="900">
 </p>
 
+## First result
+
+<p align="center">
+  <a href="images/sample-gaussian.mp4"><img src="images/sample-gaussian.gif" alt="First ByeGen result with the Gaussian engine: an avatar speaking and gesturing" width="640"></a>
+</p>
+
+<p align="center">
+  <em>First video out of the Gaussian engine: 20 seconds at 448 × 256, made from one photo and one voice
+  recording, on a MacBook Pro.<br>
+  The preview is silent and shortened. <a href="images/sample-gaussian.mp4">Watch the full video with sound.</a></em>
+</p>
+
+The head, the hands and the mouth follow the voice. The picture is still soft and the background still
+shimmers a little: that is exactly what the next versions need to fix, and where
+[your help](#help-wanted) counts.
+
 ## What it does
 
 Give ByeGen a portrait and a voice recording. It produces a video in which the person speaks:
@@ -147,6 +163,30 @@ The saving from subject-only guidance has not been measured end to end yet.
   implementation, and the network has not been compared number for number against it.
 - Output is Motion-JPEG; hardware H.265 encoding (VideoToolbox) is still to do.
 - Developed and measured on one machine (M5 Pro, 24 GB). Other Macs are untested.
+
+## Help wanted
+
+ByeGen has gone as far as one person and one laptop could take it in a first version. From here, it is a
+community project: I am counting on you to carry it further.
+
+Much of this code was written with AI coding assistants, and that is the fastest way to move it forward.
+If you have **Claude Fable 5.2** or **Gemini 4 Neon** credits to spare, or simply enjoy this kind of
+problem, pick one of these and run with it:
+
+| Area | What would make the difference |
+|---|---|
+| **Gaussian rendering** | A sharp mouth and teeth, real depth so the avatar is no longer a flat plane, cleaner motion when hands cross the body. |
+| **Background** | A clean cut between subject and background, a background that stays perfectly still, and a convincing fill for what the subject uncovers when it moves. |
+| **WebGPU and Metal speed on Apple Silicon** | Faster matrix-multiplication, attention and VAE kernels on ARM chips such as the M5 Pro. Today a guide step takes about 11 seconds; every gain here shortens every video. |
+
+How to contribute:
+
+1. Open an issue to say what you are picking up, so two people do not do the same work.
+2. Run `./target/release/byegen selftest` before and after your change: every GPU kernel is checked
+   against a CPU reference.
+3. Send a pull request with the numbers you measured (time per step, frame time, or a before/after video).
+
+Ideas, bug reports and test results on other Macs are just as welcome as code.
 
 ## Support the project
 

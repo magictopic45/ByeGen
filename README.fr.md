@@ -13,6 +13,22 @@ Tout tourne en local sur un Mac Apple Silicon.
 - **Code** : Rust uniquement. Tout le calcul passe par **WebGPU (wgpu) sur Metal**, avec des noyaux écrits en WGSL.
 - **Aucune dépendance** Python, MLX ou ffmpeg à l'exécution.
 
+## Premier résultat
+
+<p align="center">
+  <a href="images/sample-gaussian.mp4"><img src="images/sample-gaussian.gif" alt="Premier résultat de ByeGen avec le moteur gaussien : un avatar qui parle et fait des gestes" width="640"></a>
+</p>
+
+<p align="center">
+  <em>Première vidéo sortie du moteur gaussien : 20 secondes en 448 × 256, à partir d'une photo et d'un
+  enregistrement de voix, sur un MacBook Pro.<br>
+  L'aperçu est muet et raccourci. <a href="images/sample-gaussian.mp4">Voir la vidéo complète avec le son.</a></em>
+</p>
+
+La tête, les mains et la bouche suivent la voix. L'image reste douce et le décor scintille encore un
+peu : c'est exactement ce que les prochaines versions doivent corriger, et là que
+[votre aide](#appel-à-contributions) compte.
+
 ## Prérequis
 
 - Mac Apple Silicon. Développé et mesuré sur un MacBook Pro M5 Pro avec 24 Go de mémoire unifiée.
@@ -136,6 +152,36 @@ Le gain du repérage du sujet n'est pas encore mesuré de bout en bout.
 - Le bruit initial diffère de celui de MLX : à graine égale, la vidéo n'est pas identique à
   l'implémentation de référence.
 - Sortie en Motion-JPEG ; l'encodage matériel H.265 (VideoToolbox) reste à faire.
+
+## Appel à contributions
+
+ByeGen est allé aussi loin qu'une personne et un portable pouvaient le mener pour une première version.
+À partir d'ici, c'est un projet communautaire : je compte sur vous pour le porter plus loin.
+
+Une grande partie de ce code a été écrite avec des assistants de programmation IA, et c'est le moyen le
+plus rapide de le faire avancer. Si vous avez des crédits **Claude Fable 5.2** ou **Gemini 4 Neon**
+disponibles, ou simplement le goût de ce genre de problème, choisissez un de ces chantiers :
+
+| Chantier | Ce qui ferait la différence |
+|---|---|
+| **Rendu gaussien** | Une bouche et des dents nettes, une vraie profondeur pour que l'avatar ne soit plus un plan, un mouvement plus propre quand les mains passent devant le corps. |
+| **Arrière-plan** | Une séparation nette entre le sujet et le décor, un décor parfaitement immobile, et un remplissage crédible de ce que le sujet découvre en bougeant. |
+| **Accélération WebGPU et Metal sur Apple Silicon** | Des noyaux de multiplication de matrices, d'attention et de VAE plus rapides sur les puces ARM comme le M5 Pro. Aujourd'hui une étape du guide prend environ 11 secondes ; chaque gain raccourcit toutes les vidéos. |
+
+Pour contribuer :
+
+1. Ouvrez une issue pour dire ce que vous prenez, afin d'éviter les doublons.
+2. Lancez `./target/release/byegen selftest` avant et après votre modification : chaque noyau GPU est
+   comparé à une référence CPU.
+3. Envoyez une pull request avec vos mesures (temps par étape, temps par image, ou une vidéo avant/après).
+
+Les idées, les rapports de bugs et les essais sur d'autres Mac sont aussi précieux que le code.
+
+## Soutenir le projet
+
+ByeGen est un logiciel libre, créé par [Antoine MALLET](https://www.linkedin.com/in/metaversegt/), CEO de
+ByeGen. S'il vous est utile, vous pouvez soutenir son développement par un
+[don PayPal](https://paypal.me/idted/10EUR).
 
 ## Licence
 
